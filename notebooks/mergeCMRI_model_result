@@ -92,4 +92,6 @@ ls -lh train_10k_seed17/
 ls -lh checkpoint_evaluation/full_10k_batch8/
 ls -lh checkpoint_evaluation/train_10k_batch8/
 
+find /project/yli4/ypan/heart_evaluation/general_audit_10k_v2 \
+    -name "*metadata*.csv"
 
