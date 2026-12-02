@@ -26,3 +26,40 @@ cd ~/heart_liver/model_train/heart-molecular-pretraining
 pwd
 ls
 
+### add infront of run_fresh_evaluation 
+
+from pathlib import Path
+from types import SimpleNamespace
+import sys
+
+# Official HEART source
+REPO = Path.home() / "heart_liver/model_train/heart-molecular-pretraining"
+UNICORE = Path.home() / "heart_liver/model_train/third_party/Uni-Core"
+
+MODEL_DIR = REPO / "model"
+USER_DIR = MODEL_DIR / "unimol"
+
+assert USER_DIR.is_dir(), USER_DIR
+assert UNICORE.is_dir(), UNICORE
+
+sys.path.insert(0, str(UNICORE))
+sys.path.insert(0, str(MODEL_DIR))
+
+import torch
+from unicore import tasks, utils, losses
+
+utils.import_user_module(
+    SimpleNamespace(user_dir=str(USER_DIR))
+)
+
+import unimol
+
+assert Path(unimol.__file__).resolve().parent == USER_DIR.resolve(), (
+    "Incorrect model source. Restart kernel."
+)
+
+assert "unimol_contrastive" in tasks.TASK_REGISTRY
+
+print("Model source:", unimol.__file__)
+print("Task registration: OK")
+print("CUDA available:", torch.cuda.is_available())
