@@ -95,3 +95,134 @@ ls -lh checkpoint_evaluation/train_10k_batch8/
 find /project/yli4/ypan/heart_evaluation/general_audit_10k_v2 \
     -name "*metadata*.csv"
 
+####
+
+def panel_f(ax, contrastive, batch_csv, history, tables):
+
+    # Only compare matched contrastive groups of 448
+    series = []
+
+    for split, label, colour in [
+        ("train", "Training", S.CORAL),
+        ("validation", "Validation", S.RED)
+    ]:
+        groups_csv = (
+            Path(contrastive["_dir"])
+            / split
+            / "groups_448.csv"
+        )
+
+        rows = read_csv(require(groups_csv))
+
+        values = np.asarray([
+            num(r["ntxent_loss"])
+            for r in rows
+            if r["group_kind"].startswith("full_group")
+        ], dtype=float)
+
+        assert len(values) == 22
+        assert np.isfinite(values).all()
+
+        series.append((split, label, colour, values))
+
+    rng = np.random.default_rng(17)
+    results = []
+
+    for i, (split, label, colour, values) in enumerate(series):
+
+        parts = ax.violinplot(
+            [values],
+            positions=[i],
+            widths=0.65,
+            showextrema=False
+        )
+
+        for body in parts["bodies"]:
+            body.set_facecolor(colour)
+            body.set_alpha(0.25)
+
+        ax.scatter(
+            i + rng.normal(0, 0.045, len(values)),
+            values,
+            s=25,
+            color=colour,
+            alpha=0.8,
+            zorder=3,
+            rasterized=False
+        )
+
+        mean = values.mean()
+
+        ax.hlines(
+            mean, i-0.23, i+0.23,
+            color=colour,
+            linewidth=2.5,
+            zorder=4
+        )
+
+        ax.annotate(
+            f"{mean:.5f}",
+            (i, mean),
+            xytext=(22, 0),
+            textcoords="offset points",
+            va="center",
+            fontsize=10
+        )
+
+        results.append({
+            "split": split,
+            "group_size": 448,
+            "n_full_groups": len(values),
+            "n_molecules": len(values)*448,
+            "mean": float(mean),
+            "sd": float(values.std(ddof=1)),
+            "min": float(values.min()),
+            "max": float(values.max())
+        })
+
+    ax.set(
+        xticks=[0, 1],
+        xticklabels=["Training", "Validation"],
+        ylabel="Unweighted NT-Xent loss",
+        xlim=(-0.6, 1.6)
+    )
+
+    ax.set_ylim(bottom=0)
+
+    S.panel(
+        ax, "f",
+        "Contrastive objective (group size 448)"
+    )
+
+    ax.set_xlabel(
+        "22 full groups per split; 448 molecules per group",
+        fontsize=8,
+        color="0.35"
+    )
+
+    tables["panel_f_contrastive"] = results
+
+
+# Reuse the existing calculated results
+contrastive, report_path = contrastive_inputs()
+
+fig, ax = plt.subplots(
+    figsize=(7, 5),
+    layout="constrained"
+)
+
+tables = {}
+
+panel_f(ax, contrastive, None, None, tables)
+
+save_panel(
+    fig,
+    "Figure1_F_contrastive_448_only",
+    tables,
+    [report_path, TRAIN, VAL]
+)
+
+display(pd.DataFrame(tables["panel_f_contrastive"]))
+
+
+
