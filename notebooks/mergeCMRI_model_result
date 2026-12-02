@@ -4,3 +4,10 @@ unzip -o -B HEART_validation_notebooks.zip \
     -x "validation/notebooks/general/HEART_General_Downstream.ipynb" \
     -d .
 
+#####
+
+cd ~/heart_liver/model_train
+
+STAMP=$(date +%Y%m%d_%H%M%S)
+
+unzip heart-molecular-pretraining.zip -d "staging_$STAMP"
