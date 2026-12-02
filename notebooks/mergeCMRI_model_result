@@ -11,3 +11,18 @@ cd ~/heart_liver/model_train
 STAMP=$(date +%Y%m%d_%H%M%S)
 
 unzip heart-molecular-pretraining.zip -d "staging_$STAMP"
+
+
+####
+
+cd ~/heart_liver/model_train
+
+test -d staging_20261202_153058/heart-molecular-pretraining/model/unimol && \
+test ! -e heart-molecular-pretraining && \
+mv staging_20261202_153058/heart-molecular-pretraining .
+
+cd ~/heart_liver/model_train/heart-molecular-pretraining
+
+pwd
+ls
+
