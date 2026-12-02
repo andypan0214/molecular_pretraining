@@ -1,0 +1,6 @@
+cd /home/ypan/heart_liver/model_train
+
+unzip -o -B HEART_validation_notebooks.zip \
+    -x "validation/notebooks/general/HEART_General_Downstream.ipynb" \
+    -d .
+
