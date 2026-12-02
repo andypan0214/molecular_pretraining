@@ -63,3 +63,24 @@ assert "unimol_contrastive" in tasks.TASK_REGISTRY
 print("Model source:", unimol.__file__)
 print("Task registration: OK")
 print("CUDA available:", torch.cuda.is_available())
+
+
+### check if new heart-molecular the same with the old one with most of the essntail fil 
+
+cd ~/heart_liver/model_train
+
+OLD=heart-molecular-pretraining-v3
+NEW=heart-molecular-pretraining
+
+diff -qr \
+    --exclude=.git \
+    --exclude=__pycache__ \
+    --exclude=.ipynb_checkpoints \
+    --exclude=.pytest_cache \
+    --exclude='*.pyc' \
+    "$OLD" "$NEW" \
+    > HEART_v3_comparison.txt
+
+cat HEART_v3_comparison.txt
+
+
