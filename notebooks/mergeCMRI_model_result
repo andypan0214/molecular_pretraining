@@ -83,4 +83,13 @@ diff -qr \
 
 cat HEART_v3_comparison.txt
 
+####
+
+cd /project/yli4/ypan/heart_evaluation/general_audit_10k_v2
+
+ls -lh validation_10k_seed17/
+ls -lh train_10k_seed17/
+ls -lh checkpoint_evaluation/full_10k_batch8/
+ls -lh checkpoint_evaluation/train_10k_batch8/
+
 
