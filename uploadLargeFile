@@ -19,3 +19,18 @@ ls -lh alpine_test.sif
 ##
 
 apptainer exec alpine_test.sif echo "Success"
+
+##
+
+echo "SCP transfer test" > ~/Desktop/scp_test.txt
+
+##
+
+scp ~/Desktop/scp_test.txt ypan@cmri-vm-login.cmh.internal:/project/yli4/ypan/UniMolReference/oneDriveTest/
+
+##
+
+cd /project/yli4/ypan/UniMolReference/oneDriveTest
+ls -lh scp_test.txt
+cat scp_test.txt
+
