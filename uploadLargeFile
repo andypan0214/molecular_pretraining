@@ -1,0 +1,9 @@
+##
+
+curl -fL --max-time 60 -o zenodo_test.txt "https://zenodo.org/records/17609647/files/test.txt?download=1"
+
+##
+
+ls -lh zenodo_test.txt
+cat zenodo_test.txt
+md5sum zenodo_test.txt
