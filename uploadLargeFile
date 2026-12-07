@@ -7,3 +7,15 @@ curl -fL --max-time 60 -o zenodo_test.txt "https://zenodo.org/records/17609647/f
 ls -lh zenodo_test.txt
 cat zenodo_test.txt
 md5sum zenodo_test.txt
+
+##
+
+apptainer pull alpine_test.sif docker://alpine:latest
+
+##
+
+ls -lh alpine_test.sif
+
+##
+
+apptainer exec alpine_test.sif echo "Success"
