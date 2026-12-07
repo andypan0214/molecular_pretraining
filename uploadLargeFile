@@ -31,6 +31,16 @@ scp ~/Desktop/scp_test.txt ypan@cmri-vm-login.cmh.internal:/project/yli4/ypan/Un
 ##
 
 cd /project/yli4/ypan/UniMolReference/oneDriveTest
+
+##
+
+while true; do
+  date
+  df -m ~
+  sleep 10
+done
+
+
 ls -lh scp_test.txt
 cat scp_test.txt
 
